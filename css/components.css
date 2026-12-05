@@ -407,8 +407,14 @@
 }
 
 .queue-item.is-current {
-  border-color: var(--color-primary-container);
-  border-width: 2px;
+  border-color: var(--player-color, var(--color-primary-container));
+  box-shadow: 0 0 0 1px var(--player-color, var(--color-primary-container));
+  background: var(--color-surface-container-low);
+  background: color-mix(
+    in srgb,
+    var(--player-color, var(--color-primary-container)) 10%,
+    var(--color-surface-container-low)
+  );
 }
 
 .queue-item__name {
@@ -427,7 +433,7 @@
 }
 
 .queue-item.is-current .queue-item__meta {
-  color: var(--color-primary);
+  color: var(--color-on-surface);
 }
 
 .tap-zone {
@@ -439,11 +445,24 @@
   width: 100%;
   padding: var(--space-lg);
   border: 2px solid rgba(82, 103, 216, 0.4);
+  border-color: color-mix(
+    in srgb,
+    var(--current-player-color, var(--color-primary-container)) 55%,
+    transparent
+  );
   border-radius: var(--radius-xl);
-  background: var(--color-surface-container-lowest);
+  background-color: var(--color-surface-container-lowest);
+  background-color: color-mix(
+    in srgb,
+    var(--current-player-color, var(--color-primary-container)) 16%,
+    var(--color-surface-container-lowest)
+  );
   color: inherit;
   text-align: center;
-  transition: transform var(--duration-state-change) var(--ease-state-change);
+  transition:
+    transform var(--duration-state-change) var(--ease-state-change),
+    background-color var(--duration-surface-enter) var(--ease-surface-enter),
+    border-color var(--duration-surface-enter) var(--ease-surface-enter);
 }
 
 .tap-zone:active {

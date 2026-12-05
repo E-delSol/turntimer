@@ -313,26 +313,35 @@ function render(now = Date.now()) {
 
 function renderPlayers() {
   const player = currentPlayer();
+  const playerColor = colorName(player.color);
 
   elements.currentPlayerName.textContent = player.name;
-  elements.currentPlayerDot.className = `player-dot player-dot--${colorName(player.color)}`;
-
-  const ordered = players
-    .slice(timer.playerIndex)
-    .concat(players.slice(0, timer.playerIndex));
+  elements.currentPlayerDot.className = `player-dot player-dot--${playerColor}`;
+  elements.tapZone.style.setProperty(
+    '--current-player-color',
+    `var(--color-player-${playerColor})`,
+  );
 
   elements.playerQueue.replaceChildren(
-    ...ordered.map((item, index) => {
+    ...players.map((item, index) => {
+      const turnOffset =
+        (index - timer.playerIndex + players.length) % players.length;
+      const itemColor = colorName(item.color);
+
       const wrapper = document.createElement('span');
       wrapper.className = 'queue-item';
+      wrapper.style.setProperty(
+        '--player-color',
+        `var(--color-player-${itemColor})`,
+      );
       wrapper.setAttribute('role', 'listitem');
-      if (index === 0) {
+      if (turnOffset === 0) {
         wrapper.classList.add('is-current');
         wrapper.setAttribute('aria-current', 'true');
       }
 
       const dot = document.createElement('span');
-      dot.className = `player-dot player-dot--${colorName(item.color)}`;
+      dot.className = `player-dot player-dot--${itemColor}`;
       dot.setAttribute('aria-hidden', 'true');
 
       const name = document.createElement('span');
@@ -342,7 +351,11 @@ function renderPlayers() {
       const meta = document.createElement('span');
       meta.className = 'queue-item__meta';
       meta.textContent =
-        index === 0 ? 'Ahora' : index === 1 ? 'Siguiente' : `${index + 1}.º`;
+        turnOffset === 0
+          ? 'Ahora'
+          : turnOffset === 1
+            ? 'Siguiente'
+            : `${turnOffset + 1}.º`;
 
       wrapper.append(dot, name, meta);
       return wrapper;
