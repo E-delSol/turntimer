@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F7F7F4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131410" media="(prefers-color-scheme: dark)" />
+    <title>TurnTimer — Temporizador de turnos</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icons/icon-180.png" />
+    <script>
+      try {
+        if (localStorage.getItem('turntimer-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch {
+        /* Keep the light theme when storage is unavailable. */
+      }
+    </script>
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <script type="module" src="./js/ui/home.js"></script>
+  </head>
+  <body>
+    <svg
+      aria-hidden="true"
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+    >
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" />
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor" />
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" fill="currentColor" />
+        <path
+          d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-list" viewBox="0 0 24 24">
+        <path
+          d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar__group">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="game-title">TurnTimer</span>
+        </div>
+        <button
+          class="btn btn--icon theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-label="Cambiar tema claro u oscuro"
+        >
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+        </button>
+      </header>
+
+      <main class="stack stack--lg">
+        <section class="hero">
+          <span class="badge">Temporizador de turnos</span>
+          <h1 class="text-display-lg">A quién le toca?<br />Cuidao que voy!</h1>
+          <p class="text-body-lg text-muted">
+            Un temporizador simple para juegos de mesa. Sin cuentas, sin distracciones.
+          </p>
+          <p class="offline-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Disponible sin conexión</span>
+          </p>
+          <button class="btn btn--primary btn--xl btn--full" type="button" id="start-game">
+            <svg class="icon icon--lg" aria-hidden="true"><use href="#icon-play"></use></svg>
+            <span>Comenzar partida</span>
+          </button>
+          <a class="btn btn--secondary btn--full" href="./saved-games.html">
+            <svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg>
+            <span>Configuraciones guardadas</span>
+          </a>
+        </section>
+
+        <section class="card card--pad stack stack--sm">
+          <p class="text-title-md">Partida de ejemplo</p>
+          <p class="text-body-md text-muted">Catan con amigos · 4 jugadores · 45 s por turno</p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

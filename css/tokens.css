@@ -1,0 +1,137 @@
+/* ==========================================================================
+   TurnTimer — design tokens
+   Source of truth: DESING.md
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --color-brand-action: #5267D8;
+  --color-brand-green: #20A36B;
+  --color-brand-warning: #F2A541;
+  --color-brand-danger: #E65353;
+
+  /* Player tokens */
+  --color-player-cobalt: #5267D8;
+  --color-player-emerald: #20A36B;
+  --color-player-amber: #D97706;
+  --color-player-coral: #E65353;
+  --color-player-plum: #8B5CF6;
+  --color-player-teal: #0D9488;
+
+  /* Light theme */
+  --color-primary: #374DBE;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #5267D8;
+  --color-on-primary-container: #F7F5FF;
+  --color-secondary: #006D44;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #80F6B7;
+  --color-on-secondary-container: #007147;
+  --color-tertiary: #884800;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #AC5C00;
+  --color-on-tertiary-container: #FFF4EF;
+  --color-error: #B02C30;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD7;
+  --color-on-error-container: #8E101C;
+  --color-warning: #865300;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFDDB9;
+  --color-on-warning-container: #2B1700;
+  --color-background: #F7F7F4;
+  --color-on-background: #242424;
+  --color-surface: #F7F7F4;
+  --color-surface-dim: #E4E3DB;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F5F4EC;
+  --color-surface-container: #EFEEE6;
+  --color-surface-container-high: #EAE8E1;
+  --color-surface-container-highest: #E4E3DB;
+  --color-on-surface: #242424;
+  --color-surface-variant: #E1E1F2;
+  --color-on-surface-variant: #444653;
+  --color-outline: #757685;
+  --color-outline-variant: #C5C5D5;
+  --color-inverse-surface: #242424;
+  --color-inverse-on-surface: #F7F7F4;
+  --color-inverse-primary: #BAC3FF;
+  --color-focus-ring: rgba(82, 103, 216, 0.35);
+
+  /* Typography */
+  --font-display: "Red Hat Display", "Segoe UI", sans-serif;
+  --font-body: "Radio Canada Big", "Segoe UI", sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-section: 40px;
+  --space-page-margin: 20px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-default: 12px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --duration-state-change: 120ms;
+  --duration-surface-enter: 240ms;
+  --duration-timer-pulse: 800ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-timer-pulse: ease-in-out;
+
+  /* Elevation */
+  --shadow-dock: 0 8px 24px rgba(36, 36, 36, 0.08);
+}
+
+.dark {
+  --color-primary: #BAC3FF;
+  --color-on-primary: #001F8F;
+  --color-primary-container: #5267D8;
+  --color-on-primary-container: #F7F5FF;
+  --color-secondary: #66DC9F;
+  --color-on-secondary: #003921;
+  --color-secondary-container: #22A46C;
+  --color-on-secondary-container: #002112;
+  --color-tertiary: #FFB77E;
+  --color-on-tertiary: #4D2600;
+  --color-tertiary-container: #AC5C00;
+  --color-on-tertiary-container: #FFF4EF;
+  --color-error: #FFB3AF;
+  --color-on-error: #68000D;
+  --color-error-container: #8E101C;
+  --color-on-error-container: #FFDAD7;
+  --color-warning: #FFB963;
+  --color-on-warning: #472A00;
+  --color-warning-container: #663E00;
+  --color-on-warning-container: #FFDDB9;
+  --color-background: #131410;
+  --color-on-background: #F2F1E9;
+  --color-surface: #131410;
+  --color-surface-dim: #131410;
+  --color-surface-bright: #393A35;
+  --color-surface-container-lowest: #0E0F0B;
+  --color-surface-container-low: #1B1C18;
+  --color-surface-container: #1F201C;
+  --color-surface-container-high: #2A2A26;
+  --color-surface-container-highest: #343530;
+  --color-on-surface: #F2F1E9;
+  --color-surface-variant: #444653;
+  --color-on-surface-variant: #C5C5D5;
+  --color-outline: #8F909F;
+  --color-outline-variant: #444653;
+  --color-inverse-surface: #F2F1E9;
+  --color-inverse-on-surface: #242424;
+  --color-inverse-primary: #3E53C4;
+  --color-focus-ring: rgba(186, 195, 255, 0.35);
+  --shadow-dock: 0 8px 24px rgba(0, 0, 0, 0.35);
+}

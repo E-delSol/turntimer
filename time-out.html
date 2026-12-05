@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FFDAD7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#8E101C" media="(prefers-color-scheme: dark)" />
+    <title>TurnTimer — ¡Tiempo agotado!</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icons/icon-180.png" />
+    <script>
+      try {
+        if (localStorage.getItem('turntimer-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch {
+        /* Keep the light theme when storage is unavailable. */
+      }
+    </script>
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <script type="module" src="./js/ui/time-out.js"></script>
+  </head>
+  <body>
+    <svg
+      aria-hidden="true"
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+    >
+      <symbol id="icon-alarm" viewBox="0 0 24 24">
+        <circle cx="12" cy="13" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+        <path
+          d="M12 9v4l2.5 2M5 3 2.5 5.5M19 3l2.5 2.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-volume" viewBox="0 0 24 24">
+        <path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor" />
+        <path
+          d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-skip-next" viewBox="0 0 24 24">
+        <path d="M6 5.5v13l10-6.5-10-6.5Z" fill="currentColor" />
+        <rect x="17" y="5" width="2.5" height="14" rx="1" fill="currentColor" />
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor" />
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" fill="currentColor" />
+        <path
+          d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+    </svg>
+
+    <div class="timeout-page">
+      <header class="topbar">
+        <div class="topbar__group">
+          <svg class="icon" aria-hidden="true"><use href="#icon-alarm"></use></svg>
+          <span class="text-title-md" id="game-title">Partida</span>
+        </div>
+        <button
+          class="btn btn--icon theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-label="Cambiar tema claro u oscuro"
+        >
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+        </button>
+      </header>
+
+      <main class="timeout-main">
+        <div class="timeout-alert" aria-hidden="true">
+          <svg class="icon icon--xl"><use href="#icon-alarm"></use></svg>
+          <span class="timeout-alert__sound" id="sound-badge" aria-label="Aviso sonoro activo">
+            <svg class="icon"><use href="#icon-volume"></use></svg>
+          </span>
+        </div>
+
+        <div class="stack stack--sm">
+          <span class="timeout-digits" id="timeout-digits">00:00</span>
+          <h1 class="timeout-title">¡Tiempo agotado!</h1>
+        </div>
+
+        <div class="timeout-player">
+          <span class="player-dot player-dot--cobalt" id="current-player-dot" aria-hidden="true"></span>
+          <span class="text-muted">Turno finalizado de</span>
+          <span class="text-title-lg" id="current-player-name">—</span>
+        </div>
+      </main>
+
+      <footer class="timeout-footer">
+        <p class="timeout-hint" id="auto-hint" hidden>El siguiente turno comienza automáticamente…</p>
+        <button class="btn btn--primary btn--xl btn--full" type="button" id="next-turn-btn">
+          <svg class="icon icon--lg" aria-hidden="true"><use href="#icon-skip-next"></use></svg>
+          <span>Siguiente turno</span>
+        </button>
+        <button class="btn btn--ghost btn--full" type="button" id="end-game-btn">
+          <span>Finalizar partida</span>
+        </button>
+      </footer>
+
+      <p class="sr-only" id="live-region" aria-live="assertive" aria-atomic="true"></p>
+    </div>
+  </body>
+</html>
